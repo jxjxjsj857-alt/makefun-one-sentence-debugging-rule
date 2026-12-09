@@ -30,6 +30,8 @@ def validate(rule: str) -> None:
     """Gate: 1-200 chars, exactly one line, not only whitespace, one sentence."""
     assert 1 <= len(rule) <= 200, f"rule is {len(rule)} chars"
     assert rule.strip(), "rule must not be only whitespace"
+    assert rule == rule.strip(), "rule must not start or end with whitespace"
+    assert rule[0].isupper(), "rule must start with a capital letter"
     assert "\n" not in rule, "rule must be exactly one line"
     assert rule.count(".") == 1 and rule.endswith("."), (
         "rule must be exactly one sentence ending with a period"
